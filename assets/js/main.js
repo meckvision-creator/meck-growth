@@ -340,9 +340,16 @@
     if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
   }
 
+  var VOICE_FILES = {}; // Populated as audio clips are added to assets/media/
   function speakClip(key, text) {
     if (!voiceEnabled) return;
     stopSpeech();
+    if (VOICE_FILES[key]) {
+      var audio = new Audio(VOICE_FILES[key]);
+      currentAudio = audio;
+      audio.play().catch(function () {});
+      return;
+    }
     if ("speechSynthesis" in window) {
       var u = new SpeechSynthesisUtterance(text);
       u.rate = 1.03;
