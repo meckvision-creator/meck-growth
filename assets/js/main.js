@@ -343,24 +343,12 @@
   function speakClip(key, text) {
     if (!voiceEnabled) return;
     stopSpeech();
-    var audioPath = "assets/media/voice-" + key + ".mp3";
-    var audio = new Audio(audioPath);
-    audio.addEventListener("error", function () {
-      if ("speechSynthesis" in window) {
-        var u = new SpeechSynthesisUtterance(text);
-        u.rate = 1.03;
-        u.pitch = 1.0;
-        window.speechSynthesis.speak(u);
-      }
-    });
-    currentAudio = audio;
-    audio.play().catch(function () {
-      if ("speechSynthesis" in window) {
-        var u = new SpeechSynthesisUtterance(text);
-        u.rate = 1.03;
-        window.speechSynthesis.speak(u);
-      }
-    });
+    if ("speechSynthesis" in window) {
+      var u = new SpeechSynthesisUtterance(text);
+      u.rate = 1.03;
+      u.pitch = 1.0;
+      window.speechSynthesis.speak(u);
+    }
   }
 
   var cmdTimer = null;
