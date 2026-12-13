@@ -716,3 +716,4 @@
   var yEl = document.getElementById("year");
   if (yEl) yEl.textContent = new Date().getFullYear();
 })();
+
