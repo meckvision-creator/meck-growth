@@ -319,7 +319,7 @@
     }
   };
 
-  var voiceEnabled = false;
+  var voiceEnabled = true;
   var voiceAudioBtn = document.getElementById("voiceAudioBtn");
   var voiceAudioLbl = document.getElementById("voiceAudioLbl");
   var currentAudio = null;
@@ -331,7 +331,16 @@
       if (voiceAudioLbl) {
         voiceAudioLbl.textContent = voiceEnabled ? "Voice narration: On" : "Voice narration: Off (click to enable)";
       }
-      if (!voiceEnabled) stopSpeech();
+      if (!voiceEnabled) {
+        stopSpeech();
+        if (voiceWave) voiceWave.classList.remove("on");
+      } else {
+        var actPill = document.querySelector(".cmd-pill.active");
+        if (actPill) {
+          var k = actPill.getAttribute("data-cmd");
+          if (CMDS[k]) speakClip(k, CMDS[k].voice);
+        }
+      }
     });
   }
 
@@ -340,13 +349,27 @@
     if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
   }
 
-  var VOICE_FILES = {}; // Populated as audio clips are added to assets/media/
+  var VOICE_FILES = {
+    ghl: "assets/media/voice-ghl.mp3",
+    meta: "assets/media/voice-meta.mp3",
+    scrape: "assets/media/voice-scrape.mp3",
+    vibe: "assets/media/voice-vibe.mp3",
+    bot: "assets/media/voice-bot.mp3",
+    resimpli: "assets/media/voice-resimpli.mp3",
+    api: "assets/media/voice-api.mp3",
+    ops: "assets/media/voice-ops.mp3"
+  };
   function speakClip(key, text) {
     if (!voiceEnabled) return;
     stopSpeech();
     if (VOICE_FILES[key]) {
       var audio = new Audio(VOICE_FILES[key]);
       currentAudio = audio;
+      if (voiceWave) voiceWave.classList.add("on");
+      audio.addEventListener("ended", function () {
+        if (currentAudio === audio) currentAudio = null;
+        if (voiceWave) voiceWave.classList.remove("on");
+      });
       audio.play().catch(function () {});
       return;
     }
@@ -403,7 +426,7 @@
         clearInterval(cmdTimer);
         if (cmdResult) cmdResult.classList.add("show");
         if (cmdStatus) cmdStatus.textContent = "WORKFLOW DEPLOYED · READY";
-        if (voiceWave) voiceWave.classList.remove("on");
+        if (voiceWave && (!currentAudio || currentAudio.paused)) voiceWave.classList.remove("on");
       }
     }, reduceMotion ? 60 : 420);
   }
