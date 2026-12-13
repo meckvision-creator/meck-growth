@@ -419,7 +419,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
             <span id="voiceAudioLbl">Voice narration: Off (click to enable)</span>
           </button>
-          <span class="muted" style="font-size:12px">Supports custom Google Flow <code>.mp3</code> clips or live browser speech.</span>
+          <span class="muted" style="font-size:12px">Click any scenario above to hear the workflow live.</span>
         </div>
       </div>
 
@@ -787,22 +787,22 @@
       <div class="sec-head reveal">
         <span class="kicker">Operator Walkthrough</span>
         <h2 class="h2">See the machine in action.</h2>
-        <p class="lead">Drop your Google Flow video into <code>assets/media/meck-film.mp4</code> to play automatically here—or preview the interactive walkthrough frame below.</p>
+        <p class="lead">Watch how Meta acquisition, automated scraping, GoHighLevel, custom CRMs, and daily operations connect into one leak-free system.</p>
       </div>
 
       <div class="film-box reveal" id="filmBox">
-        <video id="filmVideo" controls playsinline preload="none" data-src="assets/media/meck-film.mp4"></video>
+        <video id="filmVideo" src="assets/media/meck-film.mp4#t=0.5" controls playsinline preload="metadata"></video>
         <div class="film-poster" id="filmPoster">
           <button class="play-circle" id="filmPlayBtn" type="button" aria-label="Play operator walkthrough">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </button>
           <h3 class="h3" style="color:#fff;margin-bottom:8px">Meck · Growth Operations &amp; AI Operator Reel</h3>
-          <p style="color:#94a3b8;max-width:46ch;font-size:14px">Ready for your 14-second Google Flow hero/reel video (<code>assets/media/meck-film.mp4</code>). Click play to test playback or launch the interactive lab.</p>
+          <p style="color:#94a3b8;max-width:48ch;font-size:14px">A 15-second look inside the connected growth stack — Meta Ads, GoHighLevel pipelines, CRM dialing, and live KPI control.</p>
         </div>
-        <div class="film-bar">
-          <span id="filmStatus">OPERATOR FILM · READY</span>
+        <div class="film-bar" id="filmBar">
+          <span id="filmStatus">OPERATOR FILM · 0:15</span>
           <div class="film-track"><i id="filmProgress"></i></div>
-          <span>0:14 / 0:45</span>
+          <span id="filmTime">0:00 / 0:15</span>
         </div>
       </div>
     </div>

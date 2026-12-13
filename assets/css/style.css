@@ -1619,9 +1619,10 @@ section { position: relative; }
   justify-content: center;
   text-align: center;
   padding: 28px;
+  cursor: pointer;
   background:
-    radial-gradient(500px 300px at 50% 45%, rgba(55, 79, 255, 0.35), transparent 70%),
-    linear-gradient(135deg, #10121b, #171b2b);
+    radial-gradient(500px 300px at 50% 45%, rgba(55, 79, 255, 0.24), transparent 70%),
+    linear-gradient(180deg, rgba(16, 18, 27, 0.25), rgba(16, 18, 27, 0.78));
   color: #fff;
 }
 .play-circle {

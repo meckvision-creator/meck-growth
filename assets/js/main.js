@@ -667,24 +667,30 @@
   var filmVideo = document.getElementById("filmVideo");
   var filmPoster = document.getElementById("filmPoster");
   var filmPlayBtn = document.getElementById("filmPlayBtn");
-  var filmStatus = document.getElementById("filmStatus");
+  var filmBar = document.getElementById("filmBar");
+  var filmProgress = document.getElementById("filmProgress");
+  var filmTime = document.getElementById("filmTime");
   if (filmVideo && filmPlayBtn) {
-    filmPlayBtn.addEventListener("click", function () {
-      var src = filmVideo.getAttribute("data-src");
-      if (!src) return;
-      if (!filmVideo.src) filmVideo.src = src;
-      filmVideo.addEventListener("loadeddata", function () {
-        if (filmBox) filmBox.classList.add("has-video");
-        if (filmPoster) filmPoster.style.display = "none";
-        if (filmStatus) filmStatus.textContent = "OPERATOR FILM · PLAYING";
-        filmVideo.play();
-      }, { once: true });
-      filmVideo.addEventListener("error", function () {
-        if (filmStatus) filmStatus.textContent = "DROP GOOGLE FLOW MP4 → assets/media/meck-film.mp4";
-        var lab = document.getElementById("voice");
-        if (lab) lab.scrollIntoView({ behavior: "smooth" });
-      }, { once: true });
-      filmVideo.load();
+    if (filmBox) filmBox.classList.add("has-video");
+    function startFilm() {
+      if (filmPoster) filmPoster.style.display = "none";
+      if (filmBar) filmBar.style.display = "none";
+      filmVideo.play();
+    }
+    filmPlayBtn.addEventListener("click", startFilm);
+    if (filmPoster) {
+      filmPoster.addEventListener("click", function (ev) {
+        if (ev.target !== filmPlayBtn && !filmPlayBtn.contains(ev.target)) startFilm();
+      });
+    }
+    filmVideo.addEventListener("timeupdate", function () {
+      if (!filmVideo.duration) return;
+      if (filmProgress) filmProgress.style.width = ((filmVideo.currentTime / filmVideo.duration) * 100).toFixed(1) + "%";
+      if (filmTime) {
+        var cur = Math.floor(filmVideo.currentTime);
+        var tot = Math.round(filmVideo.duration);
+        filmTime.textContent = "0:" + (cur < 10 ? "0" : "") + cur + " / 0:" + (tot < 10 ? "0" : "") + tot;
+      }
     });
   }
 
